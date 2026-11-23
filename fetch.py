@@ -32,7 +32,7 @@ def run():
     y1 = dt.date.today().year - 1
     y0 = y1 - YEARS + 1
     base, total = None, 0
-    for key in ("funders.id", "grants.funder"):   # API の新旧どちらの書き方にも対応
+    for key in ("funders.id",):   # 旧 grants.funder は廃止（400になる）
         b = "%s:%s,publication_year:%d-%d,type:article" % (key, fid, y0, y1)
         try:
             n = q("/works", filter=b, per_page=1)["meta"]["count"]
